@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172033;
+    }
+    header {
+      background: #142b49;
+      color: white;
+      padding: 22px;
+    }
+    header h2 { margin: 0; }
+    header p { margin-bottom: 0; color: #bdcce0; }
+    nav {
+      background: white;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    nav button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: #e8eef6;
+      white-space: nowrap;
+    }
+    main { padding: 18px; }
+    .welcome {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px #00000008;
+    }
+    .card h3 { color: #64748b; font-size: 13px; }
+    .number { font-size: 27px; font-weight: bold; }
+    @media(max-width:600px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>SMART SYSTEM</h2>
+    <p>INVENTORY & WAREHOUSE MANAGEMENT</p>
+  </header>
+
+  <nav>
+    <button>Dashboard</button>
+    <button>Master Item</button>
+    <button>Received</button>
+    <button>Issued</button>
+    <button>Transfer Stock</button>
+    <button>Warehouse</button>
+    <button>Approval</button>
+  </nav>
+
+  <main>
+    <section class="welcome">
+      <h2>Welcome to SMART SYSTEM</h2>
+      <p>Inventory and Warehouse Management Dashboard</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>TOTAL ITEMS</h3>
+        <div class="number" id="items">0</div>
+      </div>
+      <div class="card">
+        <h3>WAREHOUSES</h3>
+        <div class="number" id="warehouses">0</div>
+      </div>
+      <div class="card">
+        <h3>RECEIVED</h3>
+        <div class="number" id="received">0</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    google.script.run
+      .withSuccessHandler(function(data) {
+        document.getElementById('items').textContent = data.items;
+        document.getElementById('warehouses').textContent = data.warehouses;
+        document.getElementById('received').textContent = data.received;
+      })
+      .withFailureHandler(function(error) {
+        console.error(error);
+      })
+      .getDashboardSummary();
+  </script>
+</body>
+</html>
